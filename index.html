@@ -1,0 +1,1148 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Escape Room – Die letzte Nacht (B1→B2) – 30 Aufgaben</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#171a21;
+    --panel2:#1f2430;
+    --text:#e8e8ea;
+    --muted:#b7bbc6;
+    --accent:#f0c36a;
+    --good:#57d38c;
+    --bad:#ff6b6b;
+    --line:#2b3140;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 20% 10%, #1a1f2b 0%, var(--bg) 55%);
+    color:var(--text);
+  }
+  .wrap{max-width:1040px;margin:22px auto;padding:0 18px}
+  .card{
+    background:linear-gradient(180deg,var(--panel) 0%, #12151c 100%);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 18px 60px rgba(0,0,0,.45);
+    padding:22px;
+  }
+  h1{margin:0 0 8px 0;font-size:28px;letter-spacing:.2px}
+  .sub{color:var(--muted);line-height:1.55;margin:0 0 14px 0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .pill{
+    background:rgba(240,195,106,.12);
+    border:1px solid rgba(240,195,106,.32);
+    color:var(--accent);
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:13px;
+  }
+  .pill.bad{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.32);color:var(--bad)}
+  .pill.good{background:rgba(87,211,140,.12);border-color:rgba(87,211,140,.32);color:var(--good)}
+  .bar{
+    height:10px;border-radius:999px;background:#0c0e12;border:1px solid var(--line);
+    overflow:hidden;margin:14px 0 0 0;
+  }
+  .bar > div{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ffd79b);transition:width .35s}
+  hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+  .scene{
+    background:linear-gradient(180deg,var(--panel2), rgba(31,36,48,.55));
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    white-space:pre-line;
+    line-height:1.62;
+  }
+  .prompt{margin:14px 0 8px 0;color:#f3f3f6;font-weight:700}
+  .choices{display:grid;gap:10px;margin-top:10px}
+  button{
+    width:100%;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#12151c;
+    color:var(--text);
+    padding:12px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:transform .05s, background .2s, border-color .2s;
+  }
+  button:hover{background:#151a23;border-color:#3a4256}
+  button:active{transform:scale(.996)}
+  .ghost{background:transparent;border:1px solid var(--line);}
+  .inputRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  input[type="text"]{
+    flex:1 1 320px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#0f1218;
+    color:var(--text);
+    outline:none;
+  }
+  .smallBtn{flex:0 0 auto;white-space:nowrap}
+  .feedback{
+    margin-top:12px;
+    padding:12px 12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#10131a;
+    display:none;
+    white-space:pre-line;
+    line-height:1.55;
+  }
+  .feedback.good{border-color:rgba(87,211,140,.45);background:rgba(87,211,140,.08)}
+  .feedback.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+  .hint{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    display:none;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+  .list{
+    margin:10px 0 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;gap:10px;
+  }
+  .dragItem{
+    user-select:none;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:#12151c;
+    cursor:grab;
+  }
+  .dragItem:active{cursor:grabbing}
+  .muted{color:var(--muted)}
+  .footerRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .right{margin-left:auto}
+  .inv{
+    border:1px dashed rgba(240,195,106,.35);
+    background:rgba(240,195,106,.06);
+    padding:12px;
+    border-radius:12px;
+  }
+  .inv b{color:var(--accent)}
+  .inv ul{margin:8px 0 0 18px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Escape Room: Die letzte Nacht <span class="muted">(B1 → B2) • 30 Aufgaben</span></h1>
+    <p class="sub">
+      <b>So funktioniert das Spiel:</b><br>
+      • Du startest bei <b>B1</b>. Es wird Schritt für Schritt anspruchsvoller bis <b>B2</b>.<br>
+      • <b>Nur richtige Lösungen</b> öffnen die nächste Tür. Falsch = du bleibst stehen.<br>
+      • Du hast insgesamt <b>9 Fehlversuche</b>. Danach ist das Spiel vorbei.<br>
+      • Im Verlauf sammelst du <b>Hinweise</b> (Inventar). Ohne Inventar kommst du am Ende nicht raus.
+    </p>
+
+    <div class="row">
+      <div class="pill" id="pillStation">Station 1/6</div>
+      <div class="pill" id="pillLevel">Niveau: B1</div>
+      <div class="pill good" id="pillPuzzles">Aufgabe: 1/30</div>
+      <div class="pill bad" id="pillMistakes">Fehler: 0/9</div>
+      <div class="pill" id="pillGoal">Ziel: Start</div>
+      <button class="ghost right" id="btnReset" title="Alles zurücksetzen">Neu starten</button>
+    </div>
+
+    <div class="bar"><div id="barFill"></div></div>
+
+    <hr>
+
+    <div class="grid2">
+      <div>
+        <div class="scene" id="sceneText"></div>
+        <div class="prompt" id="promptText"></div>
+        <div id="ui"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="hint" id="hint"></div>
+        <div class="footerRow">
+          <span class="muted" id="meta"></span>
+          <span class="right muted" id="saveState"></span>
+        </div>
+      </div>
+
+      <div class="inv">
+        <b>Inventar (Hinweise)</b>
+        <div class="muted" style="margin-top:6px">Diese Hinweise brauchst du für die letzte Tür.</div>
+        <ul id="invList"></ul>
+        <div class="muted" style="margin-top:10px">
+          Tipp: Wenn du hängenbleibst, lies die Hinweise noch einmal.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =========================
+   Engine
+   ========================= */
+
+const MAX_MISTAKES = 9;
+
+const game = {
+  stationIndex: 0,
+  puzzleIndex: 0,
+  mistakes: 0,
+  inventory: [] // strings
+};
+
+const el = {
+  pillStation: document.getElementById("pillStation"),
+  pillLevel: document.getElementById("pillLevel"),
+  pillPuzzles: document.getElementById("pillPuzzles"),
+  pillMistakes: document.getElementById("pillMistakes"),
+  pillGoal: document.getElementById("pillGoal"),
+  barFill: document.getElementById("barFill"),
+  sceneText: document.getElementById("sceneText"),
+  promptText: document.getElementById("promptText"),
+  ui: document.getElementById("ui"),
+  feedback: document.getElementById("feedback"),
+  hint: document.getElementById("hint"),
+  meta: document.getElementById("meta"),
+  saveState: document.getElementById("saveState"),
+  btnReset: document.getElementById("btnReset"),
+  invList: document.getElementById("invList")
+};
+
+function normalize(s){
+  return (s||"")
+    .toLowerCase()
+    .replace(/[ä]/g,"ae").replace(/[ö]/g,"oe").replace(/[ü]/g,"ue").replace(/ß/g,"ss")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function addInv(item){
+  if(!game.inventory.includes(item)){
+    game.inventory.push(item);
+    renderInventory();
+    save();
+  }
+}
+
+function renderInventory(){
+  el.invList.innerHTML = "";
+  if(game.inventory.length === 0){
+    const li = document.createElement("li");
+    li.textContent = "— noch keine Hinweise gesammelt —";
+    li.className = "muted";
+    el.invList.appendChild(li);
+    return;
+  }
+  game.inventory.forEach(it=>{
+    const li = document.createElement("li");
+    li.textContent = it;
+    el.invList.appendChild(li);
+  });
+}
+
+function totalPuzzles(){
+  return stations.reduce((sum,st)=>sum + st.puzzles.length, 0);
+}
+function solvedSoFar(){
+  let count = 0;
+  for(let si=0; si<stations.length; si++){
+    const st = stations[si];
+    if(si < game.stationIndex) count += st.puzzles.length;
+    if(si === game.stationIndex) count += game.puzzleIndex;
+  }
+  return count;
+}
+
+function save(){
+  try{
+    localStorage.setItem("escape_last_night_30_state", JSON.stringify(game));
+    el.saveState.textContent = "Status gespeichert.";
+    setTimeout(()=> el.saveState.textContent = "", 850);
+  }catch(e){}
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem("escape_last_night_30_state");
+    if(!raw) return;
+    const obj = JSON.parse(raw);
+    if(typeof obj.stationIndex==="number") game.stationIndex = obj.stationIndex;
+    if(typeof obj.puzzleIndex==="number") game.puzzleIndex = obj.puzzleIndex;
+    if(typeof obj.mistakes==="number") game.mistakes = obj.mistakes;
+    if(Array.isArray(obj.inventory)) game.inventory = obj.inventory;
+  }catch(e){}
+}
+
+function resetAll(){
+  game.stationIndex = 0;
+  game.puzzleIndex = 0;
+  game.mistakes = 0;
+  game.inventory = [];
+  try{ localStorage.removeItem("escape_last_night_30_state"); }catch(e){}
+  render();
+}
+
+el.btnReset.onclick = ()=> {
+  if(confirm("Wirklich neu starten? Fortschritt wird gelöscht.")) resetAll();
+};
+
+function showFeedback(ok, text){
+  el.feedback.style.display = "block";
+  el.feedback.className = "feedback " + (ok ? "good" : "bad");
+  el.feedback.textContent = text;
+}
+function showHint(text){
+  if(!text){ el.hint.style.display="none"; return; }
+  el.hint.style.display = "block";
+  el.hint.textContent = "Hinweis: " + text;
+}
+function bumpMistake(){
+  game.mistakes += 1;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillMistakes.className = "pill bad";
+  save();
+  if(game.mistakes >= MAX_MISTAKES){
+    gameOver();
+    return true;
+  }
+  return false;
+}
+
+function gameOver(){
+  el.sceneText.textContent =
+`GAME OVER
+
+Du hast zu viele Fehlversuche gemacht.
+In einem echten Escape Room wäre das der Moment, in dem die Zeit abläuft.
+
+Tipp:
+• Lies langsamer.
+• Nutze die Hinweise.
+• Ab Station 4 wird es B2-lastig: Ton, Logik, Struktur.`;
+  el.promptText.textContent = "Ende";
+  el.ui.innerHTML = "";
+  showFeedback(false, "Du kannst das Spiel neu starten.");
+  showHint("");
+  el.barFill.style.width = "0%";
+}
+
+function advance(){
+  const st = stations[game.stationIndex];
+  game.puzzleIndex += 1;
+  if(game.puzzleIndex >= st.puzzles.length){
+    game.stationIndex += 1;
+    game.puzzleIndex = 0;
+  }
+  save();
+  render();
+}
+
+function render(){
+  renderInventory();
+
+  if(game.mistakes >= MAX_MISTAKES){ gameOver(); return; }
+
+  const total = totalPuzzles();
+  if(game.stationIndex >= stations.length){
+    el.sceneText.textContent =
+`GESCHAFFT ✅
+
+Du hast „Die letzte Nacht“ überstanden.
+Du bist raus – und du hast es auf B2-Niveau begründet, erklärt und logisch gelöst.
+
+Wenn du willst: Neu starten und versuchen, mit weniger Fehlern durchzukommen.`;
+    el.promptText.textContent = "Ende";
+    el.ui.innerHTML = "";
+    showFeedback(true, "Glückwunsch! Escape Room abgeschlossen.");
+    showHint("");
+    el.pillStation.textContent = "Station 6/6";
+    el.pillLevel.textContent = "Niveau: B2";
+    el.pillGoal.textContent = "Ziel: geschafft";
+    el.pillPuzzles.textContent = `Aufgabe: ${total}/${total}`;
+    el.barFill.style.width = "100%";
+    return;
+  }
+
+  const st = stations[game.stationIndex];
+  const pz = st.puzzles[game.puzzleIndex];
+
+  const solved = solvedSoFar(); // 0..29
+  el.pillStation.textContent = `Station ${game.stationIndex+1}/6`;
+  el.pillLevel.textContent = `Niveau: ${st.level}`;
+  el.pillGoal.textContent = `Ziel: ${st.goal}`;
+  el.pillMistakes.textContent = `Fehler: ${game.mistakes}/${MAX_MISTAKES}`;
+  el.pillPuzzles.textContent = `Aufgabe: ${solved+1}/${total}`;
+  el.barFill.style.width = Math.round((solved/total)*100) + "%";
+
+  let scene = "";
+  if(game.puzzleIndex === 0){
+    scene += `[${st.title}]\n\n${st.intro}\n\n—\n\n`;
+  }
+  scene += pz.scene;
+
+  el.sceneText.textContent = scene;
+  el.promptText.textContent = pz.prompt;
+  el.meta.textContent = `${st.title} • ${st.level} • Aufgabe ${solved+1}/30`;
+
+  el.feedback.style.display = "none";
+  showHint(pz.hint || "");
+
+  el.ui.innerHTML = "";
+
+  const onSolved = ()=>{
+    if(typeof pz.onSolve === "function") pz.onSolve();
+    showFeedback(true, pz.okText || "Richtig.");
+    setTimeout(()=> advance(), 850);
+  };
+  const onWrong = ()=>{
+    showFeedback(false, pz.badText || "Falsch.");
+    bumpMistake();
+  };
+
+  if(pz.type === "mc"){
+    const box = document.createElement("div");
+    box.className = "choices";
+    pz.choices.forEach(ch=>{
+      const b = document.createElement("button");
+      b.textContent = ch.t;
+      b.onclick = ()=>{
+        if(ch.ok){
+          if(ch.fb) showFeedback(true, ch.fb);
+          if(typeof pz.onSolve === "function") pz.onSolve();
+          setTimeout(()=> advance(), 850);
+        }else{
+          if(ch.fb) showFeedback(false, ch.fb);
+          bumpMistake();
+        }
+      };
+      box.appendChild(b);
+    });
+    el.ui.appendChild(box);
+  }
+
+  if(pz.type === "input"){
+    const row = document.createElement("div");
+    row.className = "inputRow";
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = pz.placeholder || "Deine Eingabe …";
+    inp.autocomplete = "off";
+
+    const btn = document.createElement("button");
+    btn.className = "smallBtn";
+    btn.textContent = "Prüfen";
+    btn.onclick = ()=>{
+      const val = inp.value || "";
+      const ok = pz.validate(val);
+      if(ok) onSolved(); else onWrong();
+    };
+    inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter") btn.click(); });
+
+    row.appendChild(inp);
+    row.appendChild(btn);
+    el.ui.appendChild(row);
+  }
+
+  if(pz.type === "order"){
+    const info = document.createElement("div");
+    info.className = "muted";
+    info.style.marginTop = "6px";
+    info.textContent = "Ziehe die Elemente in die richtige Reihenfolge (oben = 1). Danach: Prüfen.";
+
+    const ul = document.createElement("ul");
+    ul.className = "list";
+
+    const indexed = pz.items.map((t,i)=>({t,i}));
+    shuffleInPlace(indexed);
+
+    indexed.forEach(obj=>{
+      const li = document.createElement("li");
+      li.className = "dragItem";
+      li.draggable = true;
+      li.dataset.idx = String(obj.i);
+      li.textContent = obj.t;
+      ul.appendChild(li);
+    });
+
+    let dragEl = null;
+    ul.addEventListener("dragstart",(e)=>{
+      dragEl = e.target.closest(".dragItem");
+      if(!dragEl) return;
+      e.dataTransfer.effectAllowed = "move";
+    });
+    ul.addEventListener("dragover",(e)=>{
+      e.preventDefault();
+      const over = e.target.closest(".dragItem");
+      if(!over || !dragEl || over===dragEl) return;
+      const rect = over.getBoundingClientRect();
+      const next = (e.clientY - rect.top) > (rect.height/2);
+      ul.insertBefore(dragEl, next ? over.nextSibling : over);
+    });
+    ul.addEventListener("drop",(e)=>{ e.preventDefault(); });
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "inputRow";
+
+    const btnCheck = document.createElement("button");
+    btnCheck.className = "smallBtn";
+    btnCheck.textContent = "Reihenfolge prüfen";
+    btnCheck.onclick = ()=>{
+      const current = Array.from(ul.querySelectorAll(".dragItem")).map(li=>Number(li.dataset.idx));
+      const ok = arraysEqual(current, pz.correctOrder);
+      if(ok) onSolved(); else onWrong();
+    };
+
+    const btnShuffle = document.createElement("button");
+    btnShuffle.className = "smallBtn ghost";
+    btnShuffle.textContent = "Neu mischen";
+    btnShuffle.onclick = ()=>{
+      const items = Array.from(ul.querySelectorAll(".dragItem"));
+      shuffleInPlace(items);
+      items.forEach(li=> ul.appendChild(li));
+    };
+
+    btnRow.appendChild(btnCheck);
+    btnRow.appendChild(btnShuffle);
+
+    el.ui.appendChild(info);
+    el.ui.appendChild(ul);
+    el.ui.appendChild(btnRow);
+  }
+}
+
+function shuffleInPlace(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const tmp = arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+  }
+}
+function arraysEqual(a,b){
+  if(a.length!==b.length) return false;
+  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false;
+  return true;
+}
+
+/* =========================
+   30 Aufgaben – 6 Stationen x 5
+   ========================= */
+
+const stations = [
+
+/* =======================
+   Station 1 (B1) – Bahnhofshalle
+   ======================= */
+{
+  title:"Station 1: Der geschlossene Bahnhof",
+  level:"B1",
+  goal:"Richtung finden",
+  intro:
+`Es ist kurz vor Mitternacht. Die Bahnhofshalle ist fast leer.
+Eine Anzeigetafel blinkt: „ZUGAUSFALL – STÖRUNG“.
+
+Du siehst:
+• einen Aushang am Haupteingang
+• eine kurze Durchsage
+• einen Mitarbeiter hinter Glas
+
+Du willst: raus – aber richtig.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 1: Aushang verstehen. Was ist die richtige Handlung?",
+      scene:
+`Aushang:
+
+„Der Haupteingang bleibt heute wegen Bauarbeiten geschlossen.
+Bitte benutzen Sie ab 23:30 Uhr den Seitenausgang bei Gleis 4.
+Der Durchgang durch die Unterführung ist nur über Treppe möglich.“`,
+      choices:[
+        {t:"Ich gehe zum Seitenausgang bei Gleis 4.", ok:true, fb:"Richtig. Das ist die klare Anweisung."},
+        {t:"Ich nehme den Aufzug in der Unterführung.", ok:false, fb:"Falsch. Es steht: nur über Treppe möglich."},
+        {t:"Ich warte am Haupteingang.", ok:false, fb:"Falsch. Der Haupteingang bleibt heute geschlossen."}
+      ],
+      hint:"Suche die direkte Anweisung („Bitte benutzen Sie…“)."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 2: Ergänze EIN Wort (Durchsage).",
+      scene:
+`Durchsage:
+
+„Achtung! Der Seitenausgang bei Gleis vier ist geöffnet.
+Der Haupteingang ist heute ________.“`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="geschlossen",
+      okText:"Richtig: geschlossen.",
+      badText:"Nein. Gesucht ist das Wort zum Zustand des Haupteingangs.",
+      hint:"Das Wort steht sinngemäß auch im Aushang."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 3: Höfliche Frage. Welche Formulierung passt (B1)?",
+      scene:
+`Du klopfst an die Glasscheibe. Der Mitarbeiter schaut hoch.
+Du willst schnell wissen, wie du rauskommst.`,
+      choices:[
+        {t:"Entschuldigung, wo ist der Seitenausgang bei Gleis 4?", ok:true, fb:"Richtig. Höflich und klar."},
+        {t:"Wo Seitenausgang Gleis 4 ist?", ok:false, fb:"Abgehackt. Besser: „Wo ist …?“"},
+        {t:"Ich raus will. Wie?", ok:false, fb:"Unvollständig."}
+      ],
+      hint:"B1: höflich + vollständiger Fragesatz."
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 4: Ordne die Schritte (logisch).",
+      scene:
+`Du willst schnell und sinnvoll handeln. Ordne die Schritte:`,
+      items:[
+        "Ich lese den Aushang am Haupteingang.",
+        "Ich gehe zu Gleis 4.",
+        "Ich frage den Mitarbeiter kurz nach dem Weg.",
+        "Ich höre auf die Durchsage."
+      ],
+      correctOrder:[0,3,2,1],
+      okText:"Richtig. Erst Infos sammeln, dann prüfen, dann nachfragen, dann gehen.",
+      badText:"Noch nicht. Erst lesen/hören, dann nachfragen, dann handeln.",
+      hint:"Info → Bestätigung → Nachfrage → Bewegung."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 5: Kurze B1-Zusammenfassung (mind. 10 Wörter).",
+      scene:
+`Schreibe in 1 Satz, warum du nicht durch den Haupteingang gehen kannst.`,
+      placeholder:"Ein Satz …",
+      validate:(v)=>{
+        const t = v.trim();
+        const words = t.split(/\s+/).filter(Boolean);
+        const hasReason = /(weil|da)\b/i.test(t) || /wegen/i.test(t);
+        const hasClosed = /(geschlossen|bauarbeiten)/i.test(t);
+        return words.length>=10 && hasReason && hasClosed;
+      },
+      okText:"Gut. Klarer Satz mit Grund.",
+      badText:"Noch nicht. Mindestens 10 Wörter und ein klarer Grund (weil/da/wegen + geschlossen/Bauarbeiten).",
+      hint:"Starte z.B. mit: „Ich kann nicht …, weil …“"
+    }
+  ]
+},
+
+/* =======================
+   Station 2 (B1) – Gleise & Unterführung
+   ======================= */
+{
+  title:"Station 2: Gleise und Unterführung",
+  level:"B1",
+  goal:"Nicht im Kreis laufen",
+  intro:
+`Du gehst Richtung Gleis 4. Es ist ruhig, aber unübersichtlich.
+Mehrere Schilder zeigen in verschiedene Richtungen.
+
+Du musst:
+• Wegbeschreibungen korrekt verstehen
+• Reihenfolgen beachten
+• bei Unsicherheit nachfragen`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 6: Wegbeschreibung verstehen. Was machst du zuerst?",
+      scene:
+`Schild:
+
+„Zum Seitenausgang: zuerst links, dann durch die Unterführung, danach Treppe hoch.“`,
+      choices:[
+        {t:"Zuerst gehe ich nach links.", ok:true, fb:"Richtig. „Zuerst“ ist eindeutig."},
+        {t:"Ich gehe sofort die Treppe hoch.", ok:false, fb:"Falsch. Treppe kommt erst später."},
+        {t:"Ich gehe geradeaus, das ist schneller.", ok:false, fb:"Falsch. Du ignorierst das Schild."}
+      ],
+      hint:"Achte auf Signalwörter: zuerst / dann / danach."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 7: Ergänze den Konnektor (ein Wort).",
+      scene:
+`„Ich gehe über die Treppe, ________ der Aufzug nicht funktioniert.“`,
+      placeholder:"ein Wort",
+      validate:(v)=> normalize(v)==="weil",
+      okText:"Richtig: weil.",
+      badText:"Nein. Hier brauchst du einen Grund (weil).",
+      hint:"Ursache → weil."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 8: Satzstellung. Welcher Satz ist korrekt?",
+      scene:
+`Du willst sagen, dass du wegen der Schilder langsamer gehst.`,
+      choices:[
+        {t:"Ich gehe langsamer, weil ich auf die Schilder achte.", ok:true, fb:"Richtig."},
+        {t:"Ich gehe langsamer, weil achte ich auf die Schilder.", ok:false, fb:"Falsch. Verbposition."},
+        {t:"Weil ich auf die Schilder achte, ich gehe langsamer.", ok:false, fb:"Falsch. Verb muss an Position 2 im Hauptsatz."}
+      ],
+      hint:"Weil-Satz: Verb am Ende. Hauptsatz: Verb an Position 2."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 9: Richtig/Falsch (Verstehen).",
+      scene:
+`Aussage: „Der Durchgang ist nur über Treppe möglich.“`,
+      choices:[
+        {t:"Richtig: Es gibt keinen Aufzugweg, ich muss Treppe nutzen.", ok:true, fb:"Richtig. Das ist die Aussage."},
+        {t:"Falsch: Ich kann den Aufzug nehmen.", ok:false, fb:"Falsch. Genau das geht nicht."},
+        {t:"Richtig: Ich muss laufen, aber das ist egal.", ok:false, fb:"Zu ungenau. Es geht konkret um Treppe statt Aufzug."}
+      ],
+      hint:"Sag das gleiche mit eigenen Worten – aber präzise."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 10: Kurze Nachfrage (mind. 8 Wörter).",
+      scene:
+`Du bist unsicher. Formuliere eine kurze Nachfrage an eine Person in der Nähe.`,
+      placeholder:"Frage …",
+      validate:(v)=>{
+        const t=v.trim();
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasQ=/\?$/.test(t) || /(wo|wie|können)\b/i.test(t);
+        const hasPolite=/bitte|entschuldigung/i.test(t);
+        const hasExit=/seitenausgang|gleis\s*4|ausgang/i.test(t);
+        return words.length>=8 && hasQ && hasPolite && hasExit;
+      },
+      okText:"Gut. Höflich, klar, zielorientiert.",
+      badText:"Noch nicht. Mind. 8 Wörter + bitte/Entschuldigung + Bezug auf Ausgang/Gleis 4 + Frageform.",
+      hint:"„Entschuldigung, können Sie mir bitte sagen, …?“"
+    }
+  ]
+},
+
+/* =======================
+   Station 3 (B1+) – Nächtliches Café
+   ======================= */
+{
+  title:"Station 3: Das nächtliche Café",
+  level:"B1+",
+  goal:"Hinweis bekommen",
+  intro:
+`Du kommst aus der Unterführung. Draußen ist es dunkel.
+Ein kleines Café hat noch Licht. Drinnen sitzt eine Person und schaut auf.
+
+Du brauchst Informationen – aber du bekommst sie nur, wenn du:
+• höflich bleibst
+• präzise erklärst
+• indirekte Aussagen verstehst`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 11: Indirekte Aussage verstehen.",
+      scene:
+`Die Person sagt:
+
+„Normalerweise hilft hier niemand Fremden um diese Uhrzeit.
+Aber wer ruhig bleibt und genau erklärt, was los ist, bekommt manchmal einen Hinweis.“`,
+      choices:[
+        {t:"Ich sollte ruhig bleiben und kurz erklären, was passiert ist.", ok:true, fb:"Richtig."},
+        {t:"Ich sollte laut werden, sonst hilft niemand.", ok:false, fb:"Falsch. Sie sagt: ruhig bleiben."},
+        {t:"Ich sollte gehen, weil niemand hilft.", ok:false, fb:"Zu absolut. „Manchmal“ bedeutet: es kann klappen."}
+      ],
+      hint:"Achte auf „aber“ und „manchmal“."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 12: Höflich bitten (mind. 12 Wörter).",
+      scene:
+`Formuliere eine höfliche Bitte um einen Hinweis zur Umleitung/Route.`,
+      placeholder:"Bitte …",
+      validate:(v)=>{
+        const t=v.trim();
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasPolite=/(könnten\s+sie|koennen\s+sie|würden\s+sie|bitte)/i.test(t);
+        const hasAsk=/(sagen|erklären|zeigen|helfen)/i.test(t);
+        const hasTopic=/(umleitung|weg|ausgang|richtung)/i.test(t);
+        return words.length>=12 && hasPolite && hasAsk && hasTopic;
+      },
+      okText:"Sehr gut. B1+ – höflich und präzise.",
+      badText:"Noch nicht. Mind. 12 Wörter + höfliche Form + Verb wie sagen/erklären/helfen + Umleitung/Weg/Ausgang.",
+      hint:"Beginne mit „Könnten Sie mir bitte …“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 13: Tonlage. Welche Antwort wirkt erwachsen und passend?",
+      scene:
+`Die Person fragt zurück: „Warum sind Sie so spät noch hier?“`,
+      choices:[
+        {t:"Der Haupteingang ist geschlossen, und ich suche den Seitenausgang. Ich möchte nur sicher rauskommen.", ok:true, fb:"Richtig. Ruhig, sachlich, klar."},
+        {t:"Was geht Sie das an?", ok:false, fb:"Zu aggressiv."},
+        {t:"Ich weiß auch nicht, ist halt so.", ok:false, fb:"Zu vage, keine Erklärung."}
+      ],
+      hint:"B1+: sachlich erklären statt emotional reagieren."
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 14: Information filtern. Was ist der echte Hinweis?",
+      scene:
+`Die Person sagt:
+
+„Folge den Schildern bis zur kleinen Brücke. Dort steht ein gelbes Schild.
+Wenn du es siehst, geh nicht nach rechts, sondern geradeaus in den Hinterhof.“`,
+      choices:[
+        {t:"Bis zur Brücke, gelbes Schild, dann geradeaus in den Hinterhof.", ok:true, fb:"Richtig. Das ist die Route."},
+        {t:"An der Brücke nach rechts abbiegen.", ok:false, fb:"Falsch. Sie sagt: NICHT nach rechts."},
+        {t:"Einfach den schnellsten Weg nehmen.", ok:false, fb:"Falsch. Du ignorierst Details."}
+      ],
+      hint:"Achte auf Negation: „geh nicht nach rechts“."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 15: Kurze Wiederholung (mind. 14 Wörter).",
+      scene:
+`Schreibe in 1 Satz, was du jetzt tun wirst (mit Reihenfolge: zuerst/dann/danach).`,
+      placeholder:"Zuerst …",
+      validate:(v)=>{
+        const t=v.trim();
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasSeq=/(zuerst|dann|danach)/i.test(t);
+        const hasBridge=/(brücke|bruecke)/i.test(t);
+        const hasYard=/(hinterhof)/i.test(t);
+        return words.length>=14 && hasSeq && hasBridge && hasYard;
+      },
+      okText:"Gut. Du nutzt Reihenfolge und nennst die Orte.",
+      badText:"Noch nicht. Mind. 14 Wörter + zuerst/dann/danach + Brücke + Hinterhof.",
+      hint:"„Zuerst gehe ich …, dann …, danach …“"
+    }
+  ]
+},
+
+/* =======================
+   Station 4 (B2-) – Hinterhof & Archiv
+   ======================= */
+{
+  title:"Station 4: Hinterhof und Archiv",
+  level:"B2-",
+  goal:"Teilcode und Hinweis finden",
+  intro:
+`Du findest den Hinterhof. Eine Tür steht halb offen. Innen: ein kleines Archiv.
+Auf einem Tisch liegen Ausdrucke, Notizen und ein Zahlenschloss.
+
+Ab jetzt reicht „richtig klicken“ nicht mehr:
+Du musst lesen, filtern, kombinieren – und sauber formulieren.`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 16: Lesetext – Hauptaussage erkennen.",
+      scene:
+`Auf dem Ausdruck steht:
+
+„Wer heute Nacht den Notausgang benutzen will, muss nachweisen,
+dass er den ausgeschilderten Weg verstanden hat.
+Unklare oder widersprüchliche Angaben führen zurück zum Start.“
+
+Was ist die wichtigste Botschaft?`,
+      choices:[
+        {t:"Ich muss den Weg klar und widerspruchsfrei beschreiben.", ok:true, fb:"Richtig. Das ist der Kern."},
+        {t:"Ich kann raten, weil es sowieso niemand kontrolliert.", ok:false, fb:"Falsch. Es wird kontrolliert."},
+        {t:"Ich soll schnell sein, dann klappt es schon.", ok:false, fb:"Falsch. Es geht um Klarheit und Logik."}
+      ],
+      hint:"Wichtigste Botschaft = Bedingung („muss … nachweisen“)."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 17: Präzise Umformung (B2-).",
+      scene:
+`Formuliere präziser:
+
+„Der Weg ist kompliziert.“`,
+      placeholder:"Formulierung …",
+      validate:(v)=>{
+        const t=v.trim();
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasPrecision=/(unübersichtlich|mehrdeutig|schwer\s+zu\s+finden|nicht\s+eindeutig)/i.test(t);
+        return words.length>=8 && hasPrecision;
+      },
+      okText:"Gut. Präziser statt „kompliziert“.",
+      badText:"Noch nicht. Mind. 8 Wörter und eine präzisere Formulierung (z.B. unübersichtlich/nicht eindeutig/mehrdeutig).",
+      hint:"Beispielrichtung: „Der Weg ist unübersichtlich, weil …“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 18: Logik – welche Aussage ist widerspruchsfrei?",
+      scene:
+`Du musst zeigen, dass du den Weg verstanden hast. Welche Beschreibung ist logisch?`,
+      choices:[
+        {t:"Ich gehe zur Brücke, sehe das gelbe Schild und gehe geradeaus in den Hinterhof.", ok:true, fb:"Richtig. Das passt zu den Hinweisen."},
+        {t:"Ich gehe zur Brücke und biege am gelben Schild rechts ab.", ok:false, fb:"Falsch. Es hieß: nicht nach rechts."},
+        {t:"Ich gehe irgendwohin und schaue dann, was passiert.", ok:false, fb:"Falsch. Zu unklar."}
+      ],
+      hint:"Widerspruchsfrei = exakt nach Hinweis."
+    },
+    {
+      type:"order",
+      prompt:"Aufgabe 19: B2-Argumentationslogik – ordnen.",
+      scene:
+`Ordne die Sätze zu einer sauberen Begründung (Problem → Vorgehen → Kontrolle → Ergebnis).`,
+      items:[
+        "Dadurch konnte ich die Route bestätigen und bin korrekt im Hinterhof angekommen.",
+        "Da der Haupteingang geschlossen war, musste ich eine Alternative finden.",
+        "Ich habe die Hinweise genutzt und zusätzlich nachgefragt, um Missverständnisse zu vermeiden.",
+        "Zuerst habe ich die Schilder gelesen und dann die Durchsage als Bestätigung gehört."
+      ],
+      correctOrder:[1,3,2,0],
+      okText:"Sehr gut. Das ist ein sauberer B2-Logikaufbau.",
+      badText:"Noch nicht. Beginne mit dem Grund (Da …), dann Vorgehen, dann Kontrolle/Nachfrage, dann Ergebnis.",
+      hint:"„Da …“ kommt zuerst."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 20: Teilcode A finden (Zahl).",
+      scene:
+`Auf dem Zahlenschloss steht:
+
+„Teilcode A = Anzahl der Signalwörter in diesem Satz:
+‘Zuerst lese ich die Schilder, dann gehe ich weiter, danach frage ich nach.’“
+
+Wie viele Signalwörter sind es?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="3",
+      okText:"Richtig: zuerst, dann, danach = 3.",
+      badText:"Nein. Zähle nur die Signalwörter.",
+      hint:"Signalwörter sind: zuerst / dann / danach.",
+      onSolve:()=> addInv("Hinweis A: Teilcode A = 3")
+    }
+  ]
+},
+
+/* =======================
+   Station 5 (B2) – Kontrollraum
+   ======================= */
+{
+  title:"Station 5: Der Kontrollraum",
+  level:"B2",
+  goal:"B2-Kommunikation bestehen",
+  intro:
+`Hinter dem Archiv ist ein kleiner Kontrollraum.
+Eine Person sitzt dort und prüft, ob du vernünftig handelst.
+
+Hier geht es um:
+• Ton
+• Argumentation
+• begründete Vorschläge
+• höflichen Widerspruch`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 21: Kritik annehmen (B2). Welche Antwort ist am besten?",
+      scene:
+`Die Kontrolle sagt: „Ihr Vorgehen war nicht optimal.“`,
+      choices:[
+        {t:"Ich verstehe die Kritik. Ich hätte strukturierter vorgehen sollen.", ok:true, fb:"Richtig. Professionell und reflektiert."},
+        {t:"Das stimmt nicht!", ok:false, fb:"Zu konfrontativ."},
+        {t:"Egal, ich will nur raus.", ok:false, fb:"Unprofessionell."}
+      ],
+      hint:"B2: Kritik anerkennen + Konsequenz."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 22: Vorschlag begründen (2 Sätze, mind. 18 Wörter).",
+      scene:
+`Formuliere einen Vorschlag, wie man solche Situationen künftig vermeidet – mit Begründung (damit/um … zu).`,
+      placeholder:"2 Sätze …",
+      validate:(v)=>{
+        const t=v.trim();
+        const s=t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasModal=/(würde|sollte|werde|möchte)/i.test(t);
+        const hasReason=/(damit|um\s+.+\s+zu|dadurch|so\s+dass)/i.test(t);
+        const hasFuture=/(künftig|in zukunft|beim nächsten mal|zukünftig)/i.test(t);
+        return s.length>=2 && words.length>=18 && hasModal && hasReason && hasFuture;
+      },
+      okText:"Sehr gut. Zukunftsorientiert, begründet, B2.",
+      badText:"Noch nicht. 2 Sätze + mind. 18 Wörter + künftig/in Zukunft + würde/sollte/werde + damit/um…zu.",
+      hint:"„Künftig würde ich …, damit … . Außerdem würde ich …, um … zu … .“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 23: Höflich widersprechen (B2).",
+      scene:
+`Die Kontrolle sagt: „Das war komplett unnötig und schlecht organisiert.“`,
+      choices:[
+        {t:"Ich verstehe Ihren Punkt, aber ich habe die Hinweise beachtet und zusätzlich nachgefragt, um Fehler zu vermeiden.", ok:true, fb:"Richtig. Höflich + sachlich + begründet."},
+        {t:"Nein, Sie haben keine Ahnung.", ok:false, fb:"Unhöflich."},
+        {t:"Stimmt, ich bin eben so.", ok:false, fb:"Zu resigniert, keine Begründung."}
+      ],
+      hint:"B2: „Ich verstehe…, aber…“ + Begründung."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 24: Ursache–Folge erklären (mind. 16 Wörter).",
+      scene:
+`Erkläre Ursache und Folge:
+
+Ursache: Haupteingang geschlossen.
+Folge: du musst anders raus.
+
+Formuliere das als einen klaren Satz mit „dadurch“ oder „deshalb“.`,
+      placeholder:"Ein Satz …",
+      validate:(v)=>{
+        const t=v.trim();
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasConnector=/(dadurch|deshalb)/i.test(t);
+        const hasClosed=/(geschlossen|bauarbeiten)/i.test(t);
+        const hasAlt=/(seitenausgang|alternative|anderer ausgang|umleitung)/i.test(t);
+        return words.length>=16 && hasConnector && hasClosed && hasAlt;
+      },
+      okText:"Sehr gut. Klarer Ursache–Folge-Satz.",
+      badText:"Noch nicht. Mind. 16 Wörter + dadurch/deshalb + geschlossen/Bauarbeiten + Alternative (Seitenausgang/Umleitung).",
+      hint:"„Der Haupteingang war …, dadurch …“"
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 25: Teilcode B (Zahl).",
+      scene:
+`Die Kontrolle legt dir ein kleines Blatt hin:
+
+„Teilcode B = Anzahl der Wörter im Satz:
+‘Der Haupteingang ist heute geschlossen.’“
+
+Welche Zahl ist das?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="5",
+      okText:"Richtig: 5 Wörter.",
+      badText:"Nein. Zähle: Der(1) Haupteingang(2) ist(3) heute(4) geschlossen(5).",
+      hint:"Artikel zählt als Wort.",
+      onSolve:()=> addInv("Hinweis B: Teilcode B = 5")
+    }
+  ]
+},
+
+/* =======================
+   Station 6 (B2) – Letzte Tür
+   ======================= */
+{
+  title:"Station 6: Die letzte Tür",
+  level:"B2",
+  goal:"Finaler Code & Ausgang",
+  intro:
+`Du stehst vor der letzten Tür. Dahinter: Straße, Freiheit, Ruhe.
+Aber die Tür hat ein mehrstufiges System.
+
+Du brauchst:
+• Logik
+• präzise Sprache
+• dein Inventar (Hinweise)`,
+  puzzles:[
+    {
+      type:"mc",
+      prompt:"Aufgabe 26: Schlussfolgerung (B2). Was ist die beste Zusammenfassung deiner Strategie?",
+      scene:
+`Die Tür zeigt eine Nachricht:
+
+„Wer hinaus will, muss nachweisen,
+dass er Informationen prüft, nicht rät.“`,
+      choices:[
+        {t:"Ich prüfe Hinweise, kombiniere Informationen und handle erst dann.", ok:true, fb:"Richtig. Genau darum geht es."},
+        {t:"Ich probiere einfach viele Codes aus.", ok:false, fb:"Falsch. Das ist Raten."},
+        {t:"Ich warte, bis jemand kommt.", ok:false, fb:"Falsch. Du musst aktiv lösen."}
+      ],
+      hint:"B2: Strategie klar benennen."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 27: Teilcode C finden (Zahl).",
+      scene:
+`Die Tür sagt:
+
+„Teilcode C = Anzahl der Orte, an denen du heute eine Information erhalten hast.“
+
+Zähle:
+• Aushang
+• Durchsage
+• Mitarbeiter
+• Person im Café
+
+Welche Zahl ist Teilcode C?`,
+      placeholder:"Zahl",
+      validate:(v)=> normalize(v)==="4",
+      okText:"Richtig: 4 Orte/Quellen.",
+      badText:"Nein. Es sind vier Informationsquellen.",
+      hint:"Aushang + Durchsage + Mitarbeiter + Person = 4.",
+      onSolve:()=> addInv("Hinweis C: Teilcode C = 4")
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 28: Finale Mini-Argumentation (mind. 22 Wörter, 2 Sätze).",
+      scene:
+`Die Tür verlangt einen letzten Nachweis:
+
+Formuliere 2 Sätze:
+1) Warum du jetzt raus kannst.
+2) Was du künftig anders machst (damit/um…zu).`,
+      placeholder:"2 Sätze …",
+      validate:(v)=>{
+        const t=v.trim();
+        const s=t.split(/[.!?]+/).map(x=>x.trim()).filter(Boolean);
+        const words=t.split(/\s+/).filter(Boolean);
+        const hasJust=/(weil|da|deshalb|dadurch)/i.test(t);
+        const hasFuture=/(künftig|in zukunft|beim nächsten mal|zukünftig)/i.test(t);
+        const hasReason=/(damit|um\s+.+\s+zu|so\s+dass)/i.test(t);
+        const hasModal=/(würde|werde|sollte|möchte)/i.test(t);
+        return s.length>=2 && words.length>=22 && hasJust && hasFuture && hasReason && hasModal;
+      },
+      okText:"Sehr gut. Das ist B2: begründet, zukunftsorientiert, strukturiert.",
+      badText:"Noch nicht. 2 Sätze, mind. 22 Wörter, mit Begründung (weil/da/deshalb), Zukunft (künftig/in Zukunft) und damit/um…zu + Modal (würde/werde/sollte).",
+      hint:"Satz 1: „Ich kann …, weil …“ Satz 2: „Künftig werde ich …, damit …“"
+    },
+    {
+      type:"mc",
+      prompt:"Aufgabe 29: Inventar-Check. Welche Aussage ist korrekt?",
+      scene:
+`Du brauchst drei Hinweise im Inventar: A, B und C.
+
+Welche Aussage stimmt?`,
+      choices:[
+        {t:"A ist die Zahl der Signalwörter (zuerst/dann/danach).", ok:true, fb:"Richtig."},
+        {t:"B ist die Gleisnummer.", ok:false, fb:"Falsch. B war die Wortanzahl im Satz."},
+        {t:"C ist die Zahl der Treppen im Bahnhof.", ok:false, fb:"Falsch. C war die Zahl der Informationsquellen."}
+      ],
+      hint:"Denke an die Definitionen aus Station 4–6."
+    },
+    {
+      type:"input",
+      prompt:"Aufgabe 30: FINALER CODE (3 Ziffern hintereinander).",
+      scene:
+`Finaler Code = A + B + C (einfach hintereinander, ohne Leerzeichen).
+
+Du hast (oder solltest haben):
+A = Signalwörter-Zahl
+B = Wortanzahl
+C = Informationsquellen-Zahl
+
+Gib den Code ein:`,
+      placeholder:"z.B. 354",
+      validate:(v)=>{
+        // require that inventory has the three hints
+        const hasA = game.inventory.some(x=>x.includes("Teilcode A = 3"));
+        const hasB = game.inventory.some(x=>x.includes("Teilcode B = 5"));
+        const hasC = game.inventory.some(x=>x.includes("Teilcode C = 4"));
+        if(!(hasA && hasB && hasC)) return false;
+        return normalize(v)==="354";
+      },
+      okText:"KLICK. Die Tür öffnet sich. Du bist raus. ✅",
+      badText:"Falsch – oder dir fehlen Hinweise im Inventar. Du brauchst A, B und C. Der Code ist A+B+C.",
+      hint:"A=3, B=5, C=4 → 354."
+    }
+  ]
+}
+
+];
+
+/* Start */
+load();
+render();
+</script>
+</body>
+</html>
